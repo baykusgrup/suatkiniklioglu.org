@@ -1,0 +1,447 @@
+/* ==================================================================
+   Suat Kınıklıoğlu — arşiv sitesi
+   Yeniden oluşturulmuş statik site STILL VE DÜZEN
+   ================================================================== */
+
+/* 1. Değişkenler ve Sıfırlama
+   ---------------------------------------------------------------- */
+:root {
+  --bg: #f6f5f2;
+  --paper: #ffffff;
+  --ink: #1b1b1b;
+  --muted: #6d6b66;
+  --line: #e4e2dc;
+  --accent: #8a7a5c;
+  --dark: #232323;
+  --sans: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--ink); text-decoration: none; }
+a:hover { color: var(--accent); }
+
+.wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 2. Üst Başlık ve Menü
+   ---------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(246, 245, 242, 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.brand {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 17px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.brand strong { font-weight: 600; }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--ink);
+  margin: 4px 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.nav-toggle.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 22px 0 6px;
+  border-bottom: 2px solid transparent;
+}
+.main-nav a:hover { color: var(--ink); }
+.main-nav a.active {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+/* 3. Hero
+   ---------------------------------------------------------------- */
+.hero {
+  position: relative;
+  background: var(--dark);
+  overflow: hidden;
+}
+.hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0.96;
+}
+.hero-caption {
+  background: var(--dark);
+  color: #cfc9bd;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 14px 24px;
+}
+
+/* Sayfa başlığı (hero'suz sayfalar) */
+.page-head {
+  border-bottom: 1px solid var(--line);
+  padding: 56px 0 34px;
+  background: var(--paper);
+}
+.page-head .kicker {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+.page-head h1 {
+  font-family: var(--sans);
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: clamp(24px, 4vw, 36px);
+  margin: 0;
+}
+.page-head p.lead {
+  color: var(--muted);
+  max-width: 640px;
+  margin: 14px 0 0;
+}
+
+/* 4. Ana sayfa bölümleri
+   ---------------------------------------------------------------- */
+.section { padding: 56px 0; }
+.section.alt { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+.section-title {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+.section-sub {
+  color: var(--muted);
+  margin: 0 0 30px;
+  font-size: 15.5px;
+}
+.rule {
+  width: 46px;
+  height: 2px;
+  background: var(--accent);
+  margin: 14px 0 26px;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 44px;
+  align-items: center;
+}
+.intro-grid p { margin: 0 0 14px; }
+.intro-grid figure { margin: 0; }
+.intro-grid figcaption {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+.tile {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 26px 24px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tile h3 {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+.tile p { font-size: 14.5px; color: var(--muted); margin: 0; }
+.tile .more {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* 5. Makale / kayıt listeleri
+   ---------------------------------------------------------------- */
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-list > li {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.post-list > li:first-child { padding-top: 6px; }
+.post-list h3 {
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 0 0 8px;
+  line-height: 1.45;
+}
+.post-list .meta {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+.post-list p.excerpt { margin: 0 0 10px; color: #3c3a36; font-size: 16px; }
+.read-archive {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.read-archive::after { content: " ↗"; }
+
+/* 6. Özgeçmiş
+   ---------------------------------------------------------------- */
+.cv-block { margin: 0 0 40px; }
+.cv-block h2 {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 18px;
+}
+.cv-table { width: 100%; border-collapse: collapse; }
+.cv-table td {
+  padding: 9px 14px 9px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  font-size: 16px;
+}
+.cv-table td.years {
+  white-space: nowrap;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  width: 150px;
+  padding-top: 11px;
+}
+
+/* 7. Galeri
+   ---------------------------------------------------------------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.gallery button {
+  border: 0;
+  padding: 0;
+  cursor: zoom-in;
+  overflow: hidden;
+  background: var(--dark);
+}
+.gallery img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: grayscale(60%);
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+.gallery button:hover img { filter: grayscale(0%); transform: scale(1.03); }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.93);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 32px;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 100%;
+  max-height: 86vh;
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.6);
+}
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* 8. Videolar ve iletişim
+   ---------------------------------------------------------------- */
+.info-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 30px 32px;
+}
+.info-card h2 {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 16px;
+}
+.info-card p { margin: 0 0 8px; }
+
+.video-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.video-item h3 {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.note {
+  background: #efece5;
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+  font-size: 14.5px;
+  color: #4c4a45;
+  margin: 34px 0 0;
+}
+
+/* 9. Alt bilgi
+   ---------------------------------------------------------------- */
+.site-footer {
+  background: var(--dark);
+  color: #a8a49c;
+  padding: 40px 0 46px;
+  margin-top: 60px;
+  font-size: 13.5px;
+}
+.site-footer .foot-brand {
+  font-family: var(--sans);
+  font-weight: 300;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #e8e5df;
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+.site-footer a { color: #cfcbc3; }
+.site-footer a:hover { color: #fff; }
+
+/* 10. Duyarlı düzen
+   ---------------------------------------------------------------- */
+@media (max-width: 920px) {
+  .nav-toggle { display: block; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 24px 18px;
+  }
+  .main-nav.open { display: block; }
+  .main-nav ul { flex-direction: column; gap: 0; }
+  .main-nav a { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .main-nav a.active { border-bottom-color: var(--line); color: var(--accent); }
+  .intro-grid { grid-template-columns: 1fr; }
+}
